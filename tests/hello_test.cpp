@@ -4,7 +4,64 @@
 #include <catch2/generators/catch_generators_range.hpp>
 
 #include "../src/hello.hpp"
+#include "../src/queue.hpp"
+#include "../src/cutie.hpp"
+
 
 TEST_CASE( "it returns Hello World" ) {
     REQUIRE( hello() == "Hello World!" );
+}
+TEST_CASE("empty") {
+    Queue<Cutie*> queue;
+    Puppy puppy;
+    REQUIRE( queue.size() == 0 );
+    REQUIRE( queue.isEmpty() == true );
+    queue.enqueue(&puppy);
+    REQUIRE( queue.size() == 1 );
+    REQUIRE( queue.isEmpty() == false );
+}
+
+TEST_CASE("full") {
+    Queue<Cutie*> queue;
+    Puppy puppy;
+    Kitty kitty;
+    REQUIRE( queue.size() == 0 );
+    REQUIRE( queue.isFull() == false );
+    for (int i = 0; i < 99; i++) {
+        queue.enqueue(&puppy);
+    }
+    REQUIRE( queue.size() == 99 );
+    REQUIRE( queue.isFull() == false );
+        queue.enqueue(&kitty);
+    REQUIRE( queue.size() == 100 );
+    REQUIRE( queue.isFull() == true );
+}
+
+TEST_CASE("peek") {
+    Queue<Cutie*> queue;
+    Puppy puppy;
+    Kitty kitty;
+    PygmyMarmoset marmoset;
+    // queue.push(one_dish);
+    // queue.push(two_dish);
+    // REQUIRE( queue.peek().get_description() == two_dish.get_description() );
+    // REQUIRE( queue.pop().get_description() == two_dish.get_description() );
+    // REQUIRE( queue.peek().get_description() == one_dish.get_description() );
+    // REQUIRE( queue.pop().get_description() == one_dish.get_description() );
+}
+
+
+TEST_CASE("clear") {
+    Queue<Cutie*> queue;
+    Puppy puppy;
+    Kitty kitty;
+    PygmyMarmoset marmoset;
+    REQUIRE( queue.size() == 0 );
+    REQUIRE( queue.isEmpty() == true );
+    // queue.push(Dish("Hello World"));
+    // REQUIRE( queue.size() == 1 );
+    // REQUIRE( queue.isEmpty() == false );
+    // queue.clear();
+    // REQUIRE( queue.size() == 0 );
+    // REQUIRE( queue.isEmpty() == true );
 }
