@@ -49,7 +49,29 @@ TEST_CASE("peek") {
     // REQUIRE( queue.peek().get_description() == one_dish.get_description() );
     // REQUIRE( queue.pop().get_description() == one_dish.get_description() );
 }
+TEST_CASE("Generic Type") {
+    Queue<Cutie*> queue;
+    Puppy puppy;
+    Kitty kitty;
+    queue.enqueue(&puppy);
+    queue.enqueue(&kitty);
+    REQUIRE( queue.size() == 2 );
+    REQUIRE( queue.isEmpty() == false );
+    REQUIRE(queue.dequeue()->get_description() == puppy.get_description());
+    REQUIRE(queue.dequeue()->get_description() == kitty.get_description());
 
+
+    Queue<int> queueInt;
+    int x = 1;
+    int y = 2;
+    queueInt.enqueue(x);
+    queueInt.enqueue(y);
+    REQUIRE( queueInt.size() == 2 );
+    REQUIRE( queueInt.isEmpty() == false );
+
+    REQUIRE(queueInt.dequeue() == x);
+    REQUIRE(queueInt.dequeue() == y);
+}
 
 TEST_CASE("clear") {
     Queue<Cutie*> queue;
@@ -58,10 +80,11 @@ TEST_CASE("clear") {
     PygmyMarmoset marmoset;
     REQUIRE( queue.size() == 0 );
     REQUIRE( queue.isEmpty() == true );
-    // queue.push(Dish("Hello World"));
-    // REQUIRE( queue.size() == 1 );
-    // REQUIRE( queue.isEmpty() == false );
-    // queue.clear();
-    // REQUIRE( queue.size() == 0 );
-    // REQUIRE( queue.isEmpty() == true );
+    queue.enqueue(&puppy);
+    queue.enqueue(&kitty);
+    REQUIRE( queue.size() == 2 );
+    REQUIRE( queue.isEmpty() == false );
+    queue.clear();
+    REQUIRE( queue.size() == 0 );
+    REQUIRE( queue.isEmpty() == true );
 }

@@ -23,7 +23,10 @@ public:
     head = array;
     tail = array;
   }
-
+  void clear () {
+    head = array;
+    tail = array;
+  }
   int size () {
     return (tail - array);
   }
